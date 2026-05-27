@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoPhone Store</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #080808; color: #e8e8e8; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+        header { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid #1a1a1a; position: sticky; top: 0; background: rgba(8,8,8,.92); backdrop-filter: blur(12px); z-index: 100; }
+        .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -.04em; color: #fff; }
+        .nav-links { display: flex; align-items: center; gap: 10px; }
+        .nav-links a { text-decoration: none; color: #aaa; font-size: .9rem; padding: 8px 14px; border-radius: 10px; transition: color .2s; }
+        .nav-links a:hover { color: #fff; }
+        .nav-btn { background: rgba(0,191,255,.1); color: #00bfff !important; border: 1px solid rgba(0,191,255,.2); }
+        .nav-btn.outline { background: transparent; border: 1px solid #2a2a2a; color: #ccc !important; }
+        footer { text-align: center; padding: 24px; color: #555; font-size: .85rem; border-top: 1px solid #141414; margin-top: 40px; }
+        .page { padding: 50px 24px; max-width: 1080px; margin: 0 auto; }
+        .hero { height: 320px; background: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1400') center/cover; display: flex; align-items: center; justify-content: center; position: relative; text-align: center; margin-bottom: 40px; border-radius: 24px; overflow: hidden; }
+        .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.8)); }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.04em; }
+        .hero p { margin: 14px auto 0; color: #9ccfff; font-size: 1rem; max-width: 620px; }
+        .productos { text-align: center; margin-bottom: 48px; }
+        .productos h2 { margin-bottom: 6px; font-size: 2rem; }
+        .productos .sub { margin-bottom: 32px; color: #aaa; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+        .card { background: #121212; border: 1px solid #1e1e1e; border-radius: 20px; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+        .card:hover { transform: translateY(-6px); border-color: #00bfff55; }
+        .card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+        .card-body { padding: 20px; }
+        .card-body h3 { margin: 8px 0 6px; font-size: 1.1rem; }
+        .marca { font-size: .82rem; color: #8a8a8a; margin-bottom: 8px; }
+        .precio { font-size: 1.35rem; color: #00ff99; font-weight: 700; }
+        .precio span { color: #777; font-size: .9rem; font-weight: 400; }
+        .card-btn { display: inline-flex; margin-top: 14px; padding: 10px 18px; border-radius: 12px; background: rgba(0,191,255,.08); color: #00bfff; border: 1px solid rgba(0,191,255,.22); text-decoration: none; font-size: .95rem; }
+        .cta-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #111; border: 1px solid #1f1f1f; border-radius: 22px; padding: 32px; margin-bottom: 44px; }
+        .cta-banner h2 { margin: 0; font-size: 1.4rem; }
+        .cta-banner p { margin: 8px 0 0; color: #9aa; max-width: 560px; }
+        .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn-primary, .btn-secondary, .btn-main { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 12px 20px; text-decoration: none; font-weight: 700; cursor: pointer; font-size: .95rem; border: none; }
+        .btn-primary { background: #00bfff; color: #000; }
+        .btn-secondary { background: transparent; color: #00bfff; border: 1px solid rgba(0,191,255,.25); }
+        .btn-main { background: #00bfff; color: #000; width: 100%; margin-top: 8px; }
+        .btn-main:hover, .btn-primary:hover { background: #00a5d7; }
+        .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1px; background: #111; border-radius: 22px; overflow: hidden; margin-bottom: 40px; border: 1px solid #1a1a1a; }
+        .visual { position: relative; min-height: 520px; background: center/cover no-repeat; }
+        .visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,.76), rgba(0,0,0,.32)); }
+        .visual-text { position: relative; z-index: 1; padding: 36px; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+        .visual-text h2 { margin: 0; font-size: 1.8rem; line-height: 1.1; }
+        .visual-text p { margin: 14px 0 0; color: #bcd; line-height: 1.65; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .badge { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 8px 14px; font-size: .82rem; color: #d7e9ff; }
+        .form-side { background: #101010; padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; }
+        .form-header h2 { margin: 0 0 10px; font-size: 1.7rem; }
+        .form-header p { margin: 0 0 24px; color: #9aa; font-size: .95rem; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; margin-bottom: 6px; letter-spacing: .08em; font-size: .75rem; color: #8a8a8a; text-transform: uppercase; }
+        .field input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #232323; background: #121212; color: #eee; font-size: .95rem; outline: none; transition: border-color .2s; }
+        .field input:focus { border-color: #00bfff88; }
+        .form-switch { margin-top: 18px; color: #909090; font-size: .92rem; }
+        .form-switch a { color: #00bfff; text-decoration: none; cursor: pointer; }
+        .msg-error { color: #ff7b7b; font-size: .95rem; margin-top: 14px; text-align: center; display: none; }
+        .msg-ok { color: #82ffb0; font-size: .95rem; margin-top: 14px; text-align: center; display: none; }
+        .intentos-bar { margin-top: 14px; }
+        .intentos-label { color: #999; font-size: .88rem; margin-bottom: 8px; text-align: center; }
+        .bar-bg { background: #181818; border-radius: 999px; height: 8px; overflow: hidden; }
+        .bar-fill { height: 8px; border-radius: 999px; transition: width .4s ease, background .4s; }
+        .welcome-banner { background: #111; border: 1px solid #1e1e1e; border-radius: 24px; padding: 32px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-bottom: 32px; }
+        .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,191,255,.16); color: #00bfff; font-size: 2rem; font-weight: 800; border: 2px solid rgba(0,191,255,.35); }
+        .welcome-text h1 { margin: 0; font-size: 1.8rem; }
+        .welcome-text p { margin: 10px 0 0; color: #9aa; }
+        .success-tag { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; background: rgba(0,255,153,.12); border: 1px solid rgba(0,255,153,.22); color: #8affb7; padding: 10px 16px; border-radius: 999px; font-size: .88rem; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff99; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 32px; }
+        .stat-card { background: #111; border: 1px solid #1e1e1e; border-radius: 18px; padding: 24px; }
+        .stat-card .label { color: #888; font-size: .82rem; margin-bottom: 12px; }
+        .stat-card .value { font-size: 2rem; font-weight: 700; color: #00bfff; margin: 0; }
+        .stat-card .sub { color: #666; margin-top: 10px; font-size: .9rem; }
+        .section-title { margin: 0 0 18px; color: #ccc; font-size: 1rem; letter-spacing: .02em; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 32px; }
+        .prod-card { background: #121212; border: 1px solid #1e1e1e; border-radius: 20px; overflow: hidden; }
+        .prod-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+        .prod-card-body { padding: 18px; }
+        .prod-card-body .brand { color: #8a8a8a; font-size: .78rem; margin-bottom: 8px; }
+        .prod-card-body h3 { margin: 0 0 10px; font-size: 1rem; }
+        .prod-card-body .price { color: #00ff99; font-size: 1.15rem; font-weight: 700; }
+        .logout-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 14px; color: #ff7b7b; border: 1px solid rgba(255,116,116,.25); background: transparent; text-decoration: none; cursor: pointer; font-size: .95rem; }
+        .logout-btn:hover { background: rgba(255,116,116,.08); }
+        .blocked-box { background: #111; border: 1px solid #2b2b2b; border-radius: 24px; padding: 46px; text-align: center; max-width: 560px; margin: 0 auto 40px; }
+        .blocked-box h1 { margin: 0 0 14px; font-size: 2.1rem; color: #ff5d5d; }
+        .blocked-box p { margin: 0; color: #aaa; font-size: 1rem; }
+
+        /* Pages visibility */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        @media (max-width: 860px) {
+            .split { grid-template-columns: 1fr; }
+            .visual { min-height: 280px; }
+            .welcome-banner { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">TecnoPhone</div>
+    <nav class="nav-links" id="nav">
+        <a href="#" onclick="showPage('home')">Inicio</a>
+        <a href="#" onclick="showPage('home')">Productos</a>
+        <a href="#" onclick="showPage('home')">Ofertas</a>
+        <span id="nav-auth">
+            <a href="#" class="nav-btn outline" onclick="showPage('login')">Iniciar sesión</a>
+            <a href="#" class="nav-btn" onclick="showPage('registro')">Registrarse</a>
+        </span>
+    </nav>
+</header>
+
+<main class="page">
+
+    <!-- HOME -->
+    <div class="page-section active" id="page-home">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Los Mejores Smartphones 2026</h1>
+                <p>Tecnología de punta. Envío gratis a todo el Perú.</p>
+            </div>
+        </section>
+        <section class="productos">
+            <h2>Celulares Destacados</h2>
+            <p class="sub">Los modelos más vendidos de la temporada</p>
+            <div class="cards">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=800" alt="iPhone 15 Pro">
+                    <div class="card-body">
+                        <p class="marca">Apple</p>
+                        <h3>iPhone 15 Pro</h3>
+                        <div class="precio">S/ 4,999 <span>/ unidad</span></div>
+                        <a href="#" class="card-btn">Ver detalles</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=800" alt="Samsung Galaxy S24 Ultra">
+                    <div class="card-body">
+                        <p class="marca">Samsung</p>
+                        <h3>Galaxy S24 Ultra</h3>
+                        <div class="precio">S/ 4,500 <span>/ unidad</span></div>
+                        <a href="#" class="card-btn">Ver detalles</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=800" alt="Xiaomi 14 Pro">
+                    <div class="card-body">
+                        <p class="marca">Xiaomi</p>
+                        <h3>Xiaomi 14 Pro</h3>
+                        <div class="precio">S/ 2,999 <span>/ unidad</span></div>
+                        <a href="#" class="card-btn">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="cta-banner">
+            <div>
+                <h2>¿Primera vez en TecnoPhone?</h2>
+                <p>Crea tu cuenta gratis y accede a ofertas exclusivas, seguimiento de pedidos y más.</p>
+            </div>
+            <div class="cta-btns">
+                <a href="#" class="btn-primary" onclick="showPage('registro')">Crear cuenta</a>
+                <a href="#" class="btn-secondary" onclick="showPage('login')">Ya tengo cuenta</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div class="page-section" id="page-registro">
+        <div class="split">
+            <div class="visual" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200');">
+                <div class="visual-text">
+                    <h2>Únete a miles de clientes satisfechos</h2>
+                    <p>Regístrate gratis y empieza a disfrutar de envíos rápidos, garantía oficial y las mejores ofertas.</p>
+                    <div class="badge-row">
+                        <span class="badge">Gratis</span>
+                        <span class="badge">Sin tarjeta</span>
+                        <span class="badge">Seguro</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-side">
+                <div class="form-header">
+                    <h2>Crear cuenta</h2>
+                    <p>Completa los datos para registrarte</p>
+                </div>
+                <div class="field">
+                    <label>Nombre completo</label>
+                    <input type="text" id="reg-nombre" placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="field">
+                    <label>Usuario</label>
+                    <input type="text" id="reg-usuario" placeholder="Elige un usuario">
+                </div>
+                <div class="field">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="Mínimo 4 caracteres">
+                </div>
+                <div class="field">
+                    <label>Confirmar contraseña</label>
+                    <input type="password" id="reg-password2" placeholder="Repite tu contraseña">
+                </div>
+                <button class="btn-main" onclick="registrar()">Crear cuenta</button>
+                <p class="msg-error" id="reg-error"></p>
+                <p class="msg-ok" id="reg-ok"></p>
+                <p class="form-switch">¿Ya tienes cuenta? <a onclick="showPage('login')">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="page-section" id="page-login">
+        <div class="split">
+            <div class="visual" style="background-image:url('https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?q=80&w=1200');">
+                <div class="visual-text">
+                    <h2>Tu tienda de confianza desde 2018</h2>
+                    <p>Accede a tu cuenta para ver tus pedidos, guardar favoritos y recibir ofertas exclusivas.</p>
+                    <div class="badge-row">
+                        <span class="badge">Envío gratis</span>
+                        <span class="badge">Garantía oficial</span>
+                        <span class="badge">Pago seguro</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-side">
+                <div class="form-header">
+                    <h2>Iniciar sesión</h2>
+                    <p>Bienvenido de vuelta a TecnoPhone</p>
+                </div>
+                <div class="field">
+                    <label>Usuario</label>
+                    <input type="text" id="login-usuario" placeholder="Ingresa tu usuario">
+                </div>
+                <div class="field">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••">
+                </div>
+                <button class="btn-main" onclick="iniciarSesion()">Ingresar</button>
+                <p class="msg-error" id="login-error"></p>
+                <div class="intentos-bar">
+                    <p class="intentos-label" id="intentos-label">Intentos restantes: 3 de 3</p>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-fill" style="width:100%; background:#00ff99;"></div></div>
+                </div>
+                <p class="form-switch">¿No tienes cuenta? <a onclick="showPage('registro')">Regístrate gratis</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page-section" id="page-dashboard">
+        <div class="welcome-banner">
+            <div class="avatar" id="dash-avatar">J</div>
+            <div class="welcome-text">
+                <h1 id="dash-nombre">Hola, Juan 👋</h1>
+                <p id="dash-usuario">Usuario: @juan</p>
+                <div class="success-tag"><span class="dot"></span>Sesión iniciada correctamente</div>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat-card"><p class="label">Pedidos realizados</p><p class="value">0</p><p class="sub">Sin pedidos aún</p></div>
+            <div class="stat-card"><p class="label">Productos guardados</p><p class="value">0</p><p class="sub">Lista de favoritos vacía</p></div>
+            <div class="stat-card"><p class="label">Puntos TecnoPhone</p><p class="value">50</p><p class="sub">Bono de bienvenida</p></div>
+        </div>
+        <p class="section-title">Productos recomendados para ti</p>
+        <div class="products-grid">
+            <div class="prod-card"><img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=600" alt="iPhone 15 Pro"><div class="prod-card-body"><p class="brand">Apple</p><h3>iPhone 15 Pro</h3><p class="price">S/ 4,999</p></div></div>
+            <div class="prod-card"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=600" alt="Galaxy S24 Ultra"><div class="prod-card-body"><p class="brand">Samsung</p><h3>Galaxy S24 Ultra</h3><p class="price">S/ 4,500</p></div></div>
+            <div class="prod-card"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=600" alt="Xiaomi 14 Pro"><div class="prod-card-body"><p class="brand">Xiaomi</p><h3>Xiaomi 14 Pro</h3><p class="price">S/ 2,999</p></div></div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+    </div>
+
+    <!-- BLOQUEADO -->
+    <div class="page-section" id="page-bloqueado">
+        <div class="blocked-box">
+            <div style="font-size: 54px; margin-bottom: 16px;">🚫</div>
+            <h1>Sistema Bloqueado</h1>
+            <p>Superaste el máximo de intentos permitidos.</p>
+        </div>
+        <div style="text-align:center;">
+            <a href="#" class="btn-secondary" onclick="reiniciar()">Volver al inicio</a>
+        </div>
+    </div>
+
+</main>
+
+<footer>© 2026 TecnoPhone Store — Lima, Perú</footer>
+
+<script>
+    // ── Estado de la app ──────────────────────────────────────────
+    let usuarios = {}; // { usuario: { nombre, password } }
+    let sesionActiva = null;
+    let intentosRestantes = 3;
+
+    // ── Navegación ────────────────────────────────────────────────
+    function showPage(page) {
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('page-' + page).classList.add('active');
+        window.scrollTo(0, 0);
+        actualizarNav();
+    }
+
+    function actualizarNav() {
+        const nav = document.getElementById('nav-auth');
+        if (sesionActiva) {
+            nav.innerHTML = `
+                <a href="#" class="nav-btn" onclick="showPage('dashboard')"
+                   style="pointer-events:all">Mi cuenta (@${sesionActiva.usuario})</a>
+                <button class="nav-btn outline" onclick="logout()"
+                   style="border:none;cursor:pointer;font-size:.9rem">Salir</button>`;
+        } else {
+            nav.innerHTML = `
+                <a href="#" class="nav-btn outline" onclick="showPage('login')">Iniciar sesión</a>
+                <a href="#" class="nav-btn" onclick="showPage('registro')">Registrarse</a>`;
+        }
+    }
+
+    // ── Registro ──────────────────────────────────────────────────
+    function registrar() {
+        const nombre   = document.getElementById('reg-nombre').value.trim();
+        const usuario  = document.getElementById('reg-usuario').value.trim();
+        const password = document.getElementById('reg-password').value;
+        const password2= document.getElementById('reg-password2').value;
+        const err = document.getElementById('reg-error');
+        const ok  = document.getElementById('reg-ok');
+        err.style.display = 'none';
+        ok.style.display  = 'none';
+
+        if (!nombre || !usuario || !password || !password2) {
+            return mostrarMsg(err, 'Por favor completa todos los campos.');
+        }
+        if (password.length < 4) {
+            return mostrarMsg(err, 'La contraseña debe tener al menos 4 caracteres.');
+        }
+        if (password !== password2) {
+            return mostrarMsg(err, 'Las contraseñas no coinciden.');
+        }
+        if (usuarios[usuario]) {
+            return mostrarMsg(err, 'Ese usuario ya está registrado.');
+        }
+        usuarios[usuario] = { nombre, password };
+        mostrarMsg(ok, '¡Cuenta creada! Ahora puedes iniciar sesión.');
+        setTimeout(() => showPage('login'), 1800);
+    }
+
+    // ── Login ─────────────────────────────────────────────────────
+    function iniciarSesion() {
+        if (intentosRestantes <= 0) { showPage('bloqueado'); return; }
+
+        const usuario  = document.getElementById('login-usuario').value.trim();
+        const password = document.getElementById('login-password').value;
+        const err = document.getElementById('login-error');
+        err.style.display = 'none';
+
+        const cuenta = usuarios[usuario];
+        if (cuenta && cuenta.password === password) {
+            sesionActiva = { usuario, nombre: cuenta.nombre };
+            intentosRestantes = 3;
+            actualizarDashboard();
+            showPage('dashboard');
+        } else {
+            intentosRestantes--;
+            actualizarBarra();
+            if (intentosRestantes <= 0) {
+                showPage('bloqueado');
+            } else {
+                mostrarMsg(err, `Usuario o contraseña incorrectos. Intentos restantes: ${intentosRestantes}`);
+            }
+        }
+    }
+
+    function actualizarBarra() {
+        const label = document.getElementById('intentos-label');
+        const fill  = document.getElementById('bar-fill');
+        label.textContent = `Intentos restantes: ${intentosRestantes} de 3`;
+        const pct = (intentosRestantes / 3 * 100).toFixed(0);
+        const color = intentosRestantes === 2 ? '#f0a500' : intentosRestantes === 1 ? '#ff4444' : '#00ff99';
+        fill.style.width = pct + '%';
+        fill.style.background = color;
+    }
+
+    // ── Dashboard ─────────────────────────────────────────────────
+    function actualizarDashboard() {
+        if (!sesionActiva) return;
+        document.getElementById('dash-nombre').textContent  = `Hola, ${sesionActiva.nombre} 👋`;
+        document.getElementById('dash-usuario').textContent = `Usuario: @${sesionActiva.usuario}`;
+        document.getElementById('dash-avatar').textContent  = sesionActiva.nombre[0].toUpperCase();
+    }
+
+    // ── Logout ────────────────────────────────────────────────────
+    function logout() {
+        sesionActiva = null;
+        actualizarNav();
+        showPage('home');
+    }
+
+    // ── Reiniciar (desde bloqueado) ───────────────────────────────
+    function reiniciar() {
+        intentosRestantes = 3;
+        actualizarBarra();
+        showPage('home');
+    }
+
+    // ── Helper ────────────────────────────────────────────────────
+    function mostrarMsg(el, texto) {
+        el.textContent = texto;
+        el.style.display = 'block';
+    }
+
+    // Cargar barra al inicio
+    actualizarBarra();
+</script>
+</body>
+</html>
